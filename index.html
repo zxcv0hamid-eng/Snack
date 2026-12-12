@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سناك الغرباوي — Snack Al Gharbaoui | طلب المأكولات والتوصيل السريع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-warm-yellow: #fff6c9;
+      --bg-soft-cream: #fffbeb;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --ink-dark: #23190c;
+      --ink-muted: #6e5838;
+      --citrus-orange: #f26419;
+      --citrus-orange-dark: #c94a07;
+      --citrus-lemon: #eab308;
+      --whatsapp-green: #16a34a;
+      --whatsapp-green-dark: #15803d;
+      --border-soft: rgba(217, 155, 45, 0.25);
+      --shadow-card: 0 12px 28px rgba(120, 72, 12, 0.10);
+      --shadow-float: 0 16px 38px rgba(120, 72, 12, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      line-height: 1.65;
+      background-color: var(--bg-warm-yellow);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Warm yellow background decorated with subtle fresh juice glasses & halved citrus slices */
+    .citrus-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 222, 105, 0.72), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 194, 102, 0.34), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(250, 204, 21, 0.35), transparent 50%),
+        linear-gradient(180deg, #fff8d4 0%, #fff3bd 50%, #ffefc2 100%);
+    }
+
+    .citrus-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff7b1c 0%, #f59e0b 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      box-shadow: 0 8px 18px rgba(242, 100, 25, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.2;
+    }
+
+    .brand-titles .subtitle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--citrus-orange-dark);
+    }
+
+    .brand-titles .tagline {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wa-outline {
+      background: #ecfdf3;
+      color: var(--whatsapp-green-dark);
+      border: 1.5px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-wa-outline:hover {
+      background: #dcfce7;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.15);
+    }
+
+    .btn-qr {
+      background: #fff3d6;
+      color: #7c3f00;
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-qr:hover {
+      background: #fde68a;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.18);
+    }
+
+    /* Info Strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      box-shadow: 0 6px 16px rgba(120, 72, 12, 0.06);
+    }
+
+    .info-pill span.icon {
+      font-size: 1.25rem;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed rgba(242, 100, 25, 0.22);
+    }
+
+    .section-head h2 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+
+    .badge-count {
+      background: #fff2cc;
+      color: #8a4b00;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 155, 45, 0.35);
+    }
+
+    /* Menu Items List (Always visible, no tabs or hidden sections) */
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .menu-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-item {
+      background: #fffdf5;
+      border: 1.5px solid rgba(234, 179, 8, 0.28);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 100, 25, 0.5);
+      box-shadow: 0 10px 22px rgba(242, 100, 25, 0.10);
+    }
+
+    .menu-item.has-qty {
+      background: #fff8e1;
+      border-color: var(--citrus-orange);
+      box-shadow: 0 8px 20px rgba(242, 100, 25, 0.14);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffedd5;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.3;
+    }
+
+    .item-tag {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .item-price {
+      background: var(--citrus-orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(217, 155, 45, 0.18);
+    }
+
+    .item-subtotal {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .item-subtotal strong {
+      color: var(--ink-dark);
+      font-weight: 900;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid rgba(217, 155, 45, 0.35);
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.92);
+    }
+
+    .qty-btn.minus {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .qty-btn.minus:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    .qty-btn.plus {
+      background: #ffedd5;
+      color: var(--citrus-orange-dark);
+    }
+
+    .qty-btn.plus:hover {
+      background: #fed7aa;
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qty-value {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+    }
+
+    /* Order & Delivery Form Panel */
+    .order-panel {
+      position: sticky;
+      top: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .order-panel {
+        position: static;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
+    }
+
+    .req-star {
+      color: var(--citrus-orange-dark);
+      margin-right: 2px;
+    }
+
+    .opt-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      background: #fffdf7;
+      border: 1.5px solid rgba(217, 155, 45, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--citrus-orange);
+      box-shadow: 0 0 0 3px rgba(242, 100, 25, 0.15);
+      background: #fff;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: #fff9e3;
+      border: 1.5px solid rgba(234, 179, 8, 0.35);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin: 18px 0;
+    }
+
+    .selected-items-preview {
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(217, 155, 45, 0.35);
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 4px;
+    }
+
+    .summary-line-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 0;
+      color: var(--ink-dark);
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 5px 0;
+      color: var(--ink-dark);
+    }
+
+    .calc-row.total-row {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 2px solid rgba(242, 100, 25, 0.25);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--citrus-orange-dark);
+    }
+
+    .validation-alert {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .validation-alert.show {
+      display: block;
+    }
+
+    .btn-send-wa {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
+      font-size: 1.06rem;
+      font-weight: 900;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 22px rgba(21, 128, 61, 0.28);
+    }
+
+    .btn-send-wa:hover {
+      background: linear-gradient(135deg, #16a34a 0%, #166534 100%);
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
+    }
+
+    .btn-reset-order {
+      width: 100%;
+      margin-top: 9px;
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid rgba(110, 88, 56, 0.25);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-reset-order:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink-dark);
+    }
+
+    /* QR & Counter Display Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 18, 6, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fffdf5;
+      border: 2px solid var(--citrus-lemon);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-float);
+      text-align: center;
+      position: relative;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    .modal-brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+
+    .modal-sub {
+      color: var(--citrus-orange-dark);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 2px solid rgba(242, 100, 25, 0.25);
+      border-radius: 18px;
+      padding: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 14px;
+      box-shadow: 0 8px 20px rgba(120, 72, 12, 0.08);
+    }
+
+    .url-box {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .url-box input {
+      flex: 1;
+      font-family: monospace, sans-serif;
+      font-size: 0.85rem;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(217, 155, 45, 0.4);
+      background: #fff;
+      color: var(--ink-dark);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .display-menu-preview {
+      text-align: right;
+      background: #fff6d6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .display-menu-preview strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--citrus-orange-dark);
+    }
+
+    .display-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Warm yellow background with light fresh juice glasses & halved lemon/orange decoration -->
+  <div class="citrus-backdrop" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="citrusPattern" width="240" height="240" patternUnits="userSpaceOnUse">
+          <!-- Fresh Juice Glass top-left -->
+          <g transform="translate(26, 22)" opacity="0.16">
+            <path d="M8 6 L44 6 L38 64 C37.5 68 34 70 30 70 L22 70 C18 70 14.5 68 14 64 Z" fill="#ffb703" stroke="#d97706" stroke-width="2.2"/>
+            <path d="M11 22 L41 22 L37 63 C36.5 66 34 68 30 68 L22 68 C18 68 15.5 66 15 63 Z" fill="#fb8500"/>
+            <!-- Straw -->
+            <path d="M33 22 L42 -6 L49 -4" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Lemon wedge on glass rim -->
+            <path d="M10 6 A11 11 0 0 1 28 6 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+          </g>
+
+          <!-- Halved Orange Slice top-right -->
+          <g transform="translate(152, 42)" opacity="0.16">
+            <circle cx="32" cy="32" r="28" fill="#fdba74" stroke="#ea580c" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="23" fill="#fff7ed"/>
+            <path d="M32 32 L32 11 A21 21 0 0 1 50 21 Z" fill="#fb923c"/>
+            <path d="M32 32 L50 21 A21 21 0 0 1 50 43 Z" fill="#fb923c"/>
+            <path d="M32 32 L50 43 A21 21 0 0 1 32 53 Z" fill="#fb923c"/>
+            <path d="M32 32 L32 53 A21 21 0 0 1 14 43 Z" fill="#fb923c"/>
+            <path d="M32 32 L14 43 A21 21 0 0 1 14 21 Z" fill="#fb923c"/>
+            <path d="M32 32 L14 21 A21 21 0 0 1 32 11 Z" fill="#fb923c"/>
+            <circle cx="32" cy="32" r="4" fill="#fff7ed"/>
+          </g>
+
+          <!-- Halved Lemon Slice bottom-left -->
+          <g transform="translate(116, 146)" opacity="0.16">
+            <ellipse cx="34" cy="28" rx="30" ry="22" fill="#fde047" stroke="#ca8a04" stroke-width="2.2"/>
+            <ellipse cx="34" cy="28" rx="25" ry="17.5" fill="#fefce8"/>
+            <path d="M34 28 L34 12 A23 15.5 0 0 1 53 20 Z" fill="#facc15"/>
+            <path d="M34 28 L53 20 A23 15.5 0 0 1 53 36 Z" fill="#facc15"/>
+            <path d="M34 28 L53 36 A23 15.5 0 0 1 34 44 Z" fill="#facc15"/>
+            <path d="M34 28 L34 44 A23 15.5 0 0 1 15 36 Z" fill="#facc15"/>
+            <path d="M34 28 L15 36 A23 15.5 0 0 1 15 20 Z" fill="#facc15"/>
+            <path d="M34 28 L15 20 A23 15.5 0 0 1 34 12 Z" fill="#facc15"/>
+          </g>
+
+          <!-- Fresh Juice Glass bottom-right -->
+          <g transform="translate(182, 134)" opacity="0.15">
+            <path d="M6 8 L38 8 L33 60 C32.5 63.5 29.5 65 26 65 L18 65 C14.5 65 11.5 63.5 11 60 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M8.5 24 L35.5 24 L32 59 C31.5 62 29 63.5 26 63.5 L18 63.5 C15 63.5 12.5 62 12 59 Z" fill="#facc15"/>
+            <line x1="28" y1="24" x2="36" y2="-2" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#citrusPattern)" />
+    </svg>
+  </div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-box">
+        <div class="brand-badge" aria-hidden="true">🥙</div>
+        <div class="brand-titles">
+          <h1>سناك الغرباوي</h1>
+          <div class="subtitle">Snack Al Gharbaoui</div>
+          <div class="tagline">مأكولات سريعة طازجة وتوصيل سريع إلى باب دارك</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a
+          id="directWaLink"
+          href="https://wa.me/212785407859"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-wa-outline"
+        >
+          <span>💬</span>
+          <span>واتساب مباشر</span>
+        </a>
+        <button type="button" id="openQrModalBtn" class="btn btn-qr">
+          <span>📱</span>
+          <span>رمز QR / شاشة العرض</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Info Strip -->
+    <section class="info-strip" aria-label="معلومات سريعة">
+      <div class="info-pill">
+        <span class="icon">🛵</span>
+        <span>واجب التوصيل ثابت: 5 دراهم</span>
+      </div>
+      <div class="info-pill">
+        <span class="icon">📍</span>
+        <span>8 أحياء مشمولة بالتوصيل السريع</span>
+      </div>
+      <div class="info-pill">
+        <span class="icon">⚡</span>
+        <span>طلب فوري بدون حساب أو تسجيل دخول</span>
+      </div>
+    </section>
+
+    <!-- Main Ordering Grid -->
+    <main class="main-grid">
+      <!-- Full Open Menu -->
+      <section class="section-card" aria-labelledby="menuHeading">
+        <div class="section-head">
+          <h2 id="menuHeading">قائمة المأكولات والمشروبات</h2>
+          <span class="badge-count">6 أصناف متوفرة</span>
+        </div>
+
+        <div id="menuList" class="menu-list"></div>
+      </section>
+
+      <!-- Delivery & WhatsApp Order Box -->
+      <aside class="section-card order-panel" aria-labelledby="orderHeading">
+        <div class="section-head">
+          <h2 id="orderHeading">تفاصيل التوصيل والطلب</h2>
+          <span class="badge-count" id="totalQtyBadge">0 عنصر</span>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <div class="form-group">
+            <label for="neighborhoodSelect" class="form-label">
+              اختيار الحي <span class="req-star">*</span>
+            </label>
+            <select id="neighborhoodSelect" class="form-control" required>
+              <option value="">— اختر الحي ديالك —</option>
+              <option value="حي هند">حي هند</option>
+              <option value="حي السلام">حي السلام</option>
+              <option value="ولاد بن سبع">ولاد بن سبع</option>
+              <option value="حي بدر">حي بدر</option>
+              <option value="القشلة">القشلة</option>
+              <option value="ولاد حماد">ولاد حماد</option>
+              <option value="كريز">كريز</option>
+              <option value="زيز">زيز</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="addressInput" class="form-label">
+              العنوان الدقيق أو رقم الدار <span class="opt-tag">(اختياري)</span>
+            </label>
+            <input
+              type="text"
+              id="addressInput"
+              class="form-control"
+              placeholder="مثال: زنقة 12، رقم الدار 45، قرب المسجد..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="notesInput" class="form-label">
+              ملاحظات إضافية <span class="opt-tag">(اختياري)</span>
+            </label>
+            <textarea
+              id="notesInput"
+              class="form-control"
+              placeholder="مثال: بلا حار، زيادة صوص، اتصل ملي توصل..."
+            ></textarea>
+          </div>
+
+          <!-- Calculation & Summary -->
+          <div class="summary-box">
+            <div id="selectedItemsPreview" class="selected-items-preview">
+              <div class="empty-cart-msg">لم تختر أي عنصر بعد. استعمل أزرار (+) لإضافة طلبك.</div>
+            </div>
+
+            <div class="calc-row">
+              <span>مجموع المأكولات والمشروبات:</span>
+              <span id="foodSubtotalText">0 دراهم</span>
+            </div>
+            <div class="calc-row">
+              <span>واجب التوصيل الثابت:</span>
+              <span id="deliveryFeeText">5 دراهم</span>
+            </div>
+            <div class="calc-row total-row">
+              <span>المجموع الكلي:</span>
+              <span id="grandTotalText">5 دراهم</span>
+            </div>
+          </div>
+
+          <div id="validationAlert" class="validation-alert" role="alert"></div>
+
+          <button type="submit" id="sendWhatsappBtn" class="btn btn-send-wa">
+            <span>📲</span>
+            <span>إرسال الطلب عبر واتساب</span>
+          </button>
+
+          <button type="button" id="resetOrderBtn" class="btn btn-reset-order">
+            إعادة ضبط الكميات والحقول
+          </button>
+        </form>
+      </aside>
+    </main>
+
+    <footer>
+      سناك الغرباوي (Snack Al Gharbaoui) — توصيل سريع إلى 8 أحياء • واتساب: 0785407859
+    </footer>
+  </div>
+
+  <!-- QR Code & Counter Display Modal -->
+  <div
+    id="qrModalBackdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qrModalTitle"
+  >
+    <div class="modal-card">
+      <button type="button" id="closeQrModalBtn" class="modal-close" aria-label="إغلاق النافذة">
+        ✕
+      </button>
+
+      <div class="modal-brand" id="qrModalTitle">سناك الغرباوي</div>
+      <div class="modal-sub">Snack Al Gharbaoui — شاشة العرض ورمز QR للطلب السريع</div>
+
+      <div class="qr-frame">
+        <div id="qrCodeContainer"></div>
+      </div>
+
+      <p style="font-size: 0.9rem; font-weight: 700; color: var(--ink-muted);">
+        امسح الرمز بكاميرا الهاتف لفتح قائمة الطلب مباشرة:
+      </p>
+
+      <div class="url-box">
+        <input type="text" id="siteUrlInput" readonly />
+        <button type="button" id="copyUrlBtn" class="btn btn-qr" style="padding: 8px 12px;">
+          نسخ الرابط
+        </button>
+      </div>
+
+      <div class="display-menu-preview">
+        <strong>قائمة الأسعار والتوصيل (واجب التوصيل: 5 دراهم):</strong>
+        <div class="display-grid">
+          <span>• طاكوس: 30 درهم</span>
+          <span>• صوصيص نص خبزة: 5 دراهم</span>
+          <span>• صوصيص خبزة: 10 دراهم</span>
+          <span>• كفتة نص خبزة: 8 دراهم</span>
+          <span>• كفتة خبزة: 12 درهم</span>
+          <span>• مشروب غازي: 7 دراهم</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "212785407859";
+      const DELIVERY_FEE = 5;
+
+      const MENU_ITEMS = [
+        { id: "tacos", name: "طاكوس", price: 30, emoji: "🌮", tag: "وجبة ساخنة" },
+        { id: "saucisse_half", name: "صوصيص نص خبزة", price: 5, emoji: "🌭", tag: "ساندويتش خفيف" },
+        { id: "saucisse_full", name: "صوصيص خبزة", price: 10, emoji: "🥖", tag: "ساندويتش كامل" },
+        { id: "kefta_half", name: "كفتة نص خبزة", price: 8, emoji: "🍖", tag: "مشوية على الفحم" },
+        { id: "kefta_full", name: "كفتة خبزة", price: 12, emoji: "🥙", tag: "مشوية كاملة" },
+        { id: "soda", name: "مشروب غازي", price: 7, emoji: "🥤", tag: "منعش وبارد" }
+      ];
+
+      const quantities = {};
+      MENU_ITEMS.forEach((item) => {
+        quantities[item.id] = 0;
+      });
+
+      const menuListEl = document.getElementById("menuList");
+      const selectedItemsPreviewEl = document.getElementById("selectedItemsPreview");
+      const foodSubtotalTextEl = document.getElementById("foodSubtotalText");
+      const deliveryFeeTextEl = document.getElementById("deliveryFeeText");
+      const grandTotalTextEl = document.getElementById("grandTotalText");
+      const totalQtyBadgeEl = document.getElementById("totalQtyBadge");
+      const neighborhoodSelectEl = document.getElementById("neighborhoodSelect");
+      const addressInputEl = document.getElementById("addressInput");
+      const notesInputEl = document.getElementById("notesInput");
+      const validationAlertEl = document.getElementById("validationAlert");
+      const orderFormEl = document.getElementById("orderForm");
+      const resetOrderBtnEl = document.getElementById("resetOrderBtn");
+
+      // QR Modal elements
+      const qrModalBackdropEl = document.getElementById("qrModalBackdrop");
+      const openQrModalBtnEl = document.getElementById("openQrModalBtn");
+      const closeQrModalBtnEl = document.getElementById("closeQrModalBtn");
+      const qrCodeContainerEl = document.getElementById("qrCodeContainer");
+      const siteUrlInputEl = document.getElementById("siteUrlInput");
+      const copyUrlBtnEl = document.getElementById("copyUrlBtn");
+
+      function formatDh(amount) {
+        const unit = amount === 1 || amount === 2 || (amount >= 3 && amount <= 10) ? "دراهم" : "درهم";
+        return `${amount} ${unit}`;
+      }
+
+      function renderMenu() {
+        menuListEl.innerHTML = "";
+
+        MENU_ITEMS.forEach((item) => {
+          const qty = quantities[item.id];
+          const subtotal = qty * item.price;
+
+          const card = document.createElement("article");
+          card.className = `menu-item ${qty > 0 ? "has-qty" : ""}`;
+          card.dataset.itemId = item.id;
+
+          card.innerHTML = `
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <div class="item-emoji" aria-hidden="true">${item.emoji}</div>
+                <div>
+                  <div class="item-name">${item.name}</div>
+                  <div class="item-tag">${item.tag}</div>
+                </div>
+              </div>
+              <span class="item-price">${item.price} ${item.price <= 10 ? "دراهم" : "درهم"}</span>
+            </div>
+
+            <div class="item-bottom">
+              <div class="item-subtotal">
+                المجموع: <strong id="sub-${item.id}">${formatDh(subtotal)}</strong>
+              </div>
+              <div class="qty-controls">
+                <button
+                  type="button"
+                  class="qty-btn minus"
+                  data-action="minus"
+                  data-id="${item.id}"
+                  aria-label="إنقاص كمية ${item.name}"
+                  ${qty === 0 ? "disabled" : ""}
+                >−</button>
+                <span class="qty-value" id="qty-${item.id}">${qty}</span>
+                <button
+                  type="button"
+                  class="qty-btn plus"
+                  data-action="plus"
+                  data-id="${item.id}"
+                  aria-label="زيادة كمية ${item.name}"
+                >+</button>
+              </div>
+            </div>
+          `;
+
+          menuListEl.appendChild(card);
+        });
+      }
+
+      function updateCalculations() {
+        let totalQty = 0;
+        let foodSubtotal = 0;
+        const chosenItems = [];
+
+        MENU_ITEMS.forEach((item) => {
+          const qty = quantities[item.id];
+          const itemSub = qty * item.price;
+          totalQty += qty;
+          foodSubtotal += itemSub;
+
+          const qtyEl = document.getElementById(`qty-${item.id}`);
+          const subEl = document.getElementById(`sub-${item.id}`);
+          const minusBtn = menuListEl.querySelector(`.qty-btn.minus[data-id="${item.id}"]`);
+          const cardEl = menuListEl.querySelector(`.menu-item[data-item-id="${item.id}"]`);
+
+          if (qtyEl) qtyEl.textContent = qty;
+          if (subEl) subEl.textContent = formatDh(itemSub);
+          if (minusBtn) minusBtn.disabled = qty === 0;
+          if (cardEl) cardEl.classList.toggle("has-qty", qty > 0);
+
+          if (qty > 0) {
+            chosenItems.push({ ...item, qty, itemSub });
+          }
+        });
+
+        const grandTotal = foodSubtotal + DELIVERY_FEE;
+
+        totalQtyBadgeEl.textContent = `${totalQty} ${totalQty === 1 ? "عنصر" : "عناصر"}`;
+        foodSubtotalTextEl.textContent = formatDh(foodSubtotal);
+        deliveryFeeTextEl.textContent = formatDh(DELIVERY_FEE);
+        grandTotalTextEl.textContent = formatDh(grandTotal);
+
+        if (chosenItems.length === 0) {
+          selectedItemsPreviewEl.innerHTML = `
+            <div class="empty-cart-msg">لم تختر أي عنصر بعد. استعمل أزرار (+) لإضافة طلبك.</div>
+          `;
+        } else {
+          selectedItemsPreviewEl.innerHTML = chosenItems
+            .map(
+              (c) => `
+                <div class="summary-line-item">
+                  <span>${c.name} × ${c.qty}</span>
+                  <span>${formatDh(c.itemSub)}</span>
+                </div>
+              `
+            )
+            .join("");
+        }
+
+        return { totalQty, foodSubtotal, grandTotal, chosenItems };
+      }
+
+      menuListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".qty-btn");
+        if (!btn) return;
+
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if (!id || !Object.prototype.hasOwnProperty.call(quantities, id)) return;
+
+        if (action === "plus") {
+          quantities[id] += 1;
+        } else if (action === "minus" && quantities[id] > 0) {
+          quantities[id] -= 1;
+        }
+
+        hideValidationAlert();
+        updateCalculations();
+      });
+
+      function showValidationAlert(message) {
+        validationAlertEl.textContent = message;
+        validationAlertEl.classList.add("show");
+        validationAlertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function hideValidationAlert() {
+        validationAlertEl.textContent = "";
+        validationAlertEl.classList.remove("show");
+      }
+
+      function buildWhatsappMessage({ chosenItems, foodSubtotal, grandTotal, neighborhood, address, notes }) {
+        const lines = [
+          "مرحباً *سناك الغرباوي (Snack Al Gharbaoui)* 👋",
+          "طلب جديد عبر الموقع:",
+          "",
+          "*📋 المأكولات والمشروبات:*",
+          ...chosenItems.map((item) => `• ${item.name} — الكمية: ${item.qty} (${formatDh(item.itemSub)})`),
+          "",
+          `*🍽️ مجموع المأكولات:* ${formatDh(foodSubtotal)}`,
+          `*🛵 واجب التوصيل:* ${formatDh(DELIVERY_FEE)}`,
+          `*💰 المجموع الكلي:* *${formatDh(grandTotal)}*`,
+          "",
+          `*📍 الحي:* ${neighborhood}`
+        ];
+
+        if (address) {
+          lines.push(`*🏠 العنوان / رقم الدار:* ${address}`);
+        }
+        if (notes) {
+          lines.push(`*📝 ملاحظات إضافية:* ${notes}`);
+        }
+
+        return lines.join("\n");
+      }
+
+      orderFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideValidationAlert();
+
+        const { totalQty, foodSubtotal, grandTotal, chosenItems } = updateCalculations();
+        const neighborhood = neighborhoodSelectEl.value.trim();
+        const address = addressInputEl.value.trim();
+        const notes = notesInputEl.value.trim();
+
+        if (totalQty === 0) {
+          showValidationAlert("⚠️ المرجو اختيار عنصر واحد على الأقل من قائمة المأكولات أو المشروبات قبل إرسال الطلب.");
+          return;
+        }
+
+        if (!neighborhood) {
+          showValidationAlert("⚠️ المرجو اختيار الحي من القائمة لإتمام طلب التوصيل.");
+          neighborhoodSelectEl.focus();
+          return;
+        }
+
+        const messageText = buildWhatsappMessage({
+          chosenItems,
+          foodSubtotal,
+          grandTotal,
+          neighborhood,
+          address,
+          notes
+        });
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      resetOrderBtnEl.addEventListener("click", () => {
+        Object.keys(quantities).forEach((k) => {
+          quantities[k] = 0;
+        });
+        neighborhoodSelectEl.value = "";
+        addressInputEl.value = "";
+        notesInputEl.value = "";
+        hideValidationAlert();
+        updateCalculations();
+      });
+
+      // QR Code & Counter Display Modal logic
+      let qrGenerated = false;
+
+      function getCurrentSiteUrl() {
+        const href = window.location.href;
+        if (!href || href === "about:blank" || href.startsWith("file://")) {
+          return "https://snack-al-gharbaoui.example.com";
+        }
+        return href;
+      }
+
+      function openQrModal() {
+        const currentUrl = getCurrentSiteUrl();
+        siteUrlInputEl.value = currentUrl;
+
+        if (!qrGenerated && typeof QRCode !== "undefined") {
+          qrCodeContainerEl.innerHTML = "";
+          new QRCode(qrCodeContainerEl, {
+            text: currentUrl,
+            width: 190,
+            height: 190,
+            colorDark: "#23190c",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+          qrGenerated = true;
+        }
+
+        qrModalBackdropEl.classList.add("open");
+      }
+
+      function closeQrModal() {
+        qrModalBackdropEl.classList.remove("open");
+      }
+
+      openQrModalBtnEl.addEventListener("click", openQrModal);
+      closeQrModalBtnEl.addEventListener("click", closeQrModal);
+
+      qrModalBackdropEl.addEventListener("click", (e) => {
+        if (e.target === qrModalBackdropEl) {
+          closeQrModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && qrModalBackdropEl.classList.contains("open")) {
+          closeQrModal();
+        }
+      });
+
+      copyUrlBtnEl.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(siteUrlInputEl.value);
+          const prevText = copyUrlBtnEl.textContent;
+          copyUrlBtnEl.textContent = "تم النسخ ✓";
+          setTimeout(() => {
+            copyUrlBtnEl.textContent = prevText;
+          }, 1800);
+        } catch {
+          siteUrlInputEl.select();
+          document.execCommand("copy");
+        }
+      });
+
+      // Initial render
+      renderMenu();
+      updateCalculations();
+    })();
+  </script>
+</body>
+</html>
